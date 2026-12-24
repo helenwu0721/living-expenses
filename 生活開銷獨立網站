@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>生活開銷網站</title>
+<title>index.html
+</title>
 <style>
 :root{--bg:#fff7ed;--card:#ffffff;--ink:#3f2d20;--muted:#8a7462;--accent:#ea7a28;--accent2:#0f9d76;--pink:#e85d8a;--blue:#3b82c4;--line:#f3ddc8;--shadow:0 8px 24px rgba(160,90,30,.12)}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#fff7ed,#fdf2f8 55%,#ecfdf5);color:var(--ink)}
