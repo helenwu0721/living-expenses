@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生活開銷網站</title>
+<style>
+:root{--bg:#fff7ed;--card:#ffffff;--ink:#3f2d20;--muted:#8a7462;--accent:#ea7a28;--accent2:#0f9d76;--pink:#e85d8a;--blue:#3b82c4;--line:#f3ddc8;--shadow:0 8px 24px rgba(160,90,30,.12)}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#fff7ed,#fdf2f8 55%,#ecfdf5);color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 92px}
+h1{font-size:26px;margin:6px 0 4px}.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.card h2{font-size:18px;margin:0 0 10px}.hint{color:var(--muted);font-size:13px;line-height:1.6}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:linear-gradient(150deg,#fff,#fff3e4);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi .label{font-size:13px;color:var(--muted)}.kpi .num{font-size:24px;font-weight:800;margin-top:4px}.kpi .small{font-size:12px;color:var(--muted);margin-top:2px}
+.bar-row{display:grid;grid-template-columns:92px 1fr 96px;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.bar{height:12px;background:#fdebd7;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#f5a623)}
+.bar.green>i{background:linear-gradient(90deg,var(--accent2),#34c79a)}.bar.pink>i{background:linear-gradient(90deg,var(--pink),#f58bb0)}.bar.blue>i{background:linear-gradient(90deg,var(--blue),#6db3e8)}
+.amt{text-align:right;font-weight:700;white-space:nowrap}
+.toggle{display:flex;gap:8px;margin:8px 0}.toggle button,.btn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+.toggle button.on,.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink);margin:5px 0 10px}
+label{font-size:13px;color:var(--muted);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid2{grid-template-columns:1fr}.bar-row{grid-template-columns:76px 1fr 84px}}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid #f7e8d8;text-align:left}td.r,th.r{text-align:right}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:9}
+nav button{border:0;background:none;font-size:13px;color:var(--muted);cursor:pointer;padding:6px 8px;border-radius:10px}nav button.on{color:var(--accent);font-weight:800;background:#fff1e2}
+.hidden{display:none}.err{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:14px;padding:12px;margin:12px 0;font-size:14px;line-height:1.6}
+.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:14px;padding:12px;margin:12px 0;font-size:14px}
+.big-note{background:#7c2d12;color:#fff;border-radius:16px;padding:14px;line-height:1.7;font-size:14px}
+svg{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🌸 生活開銷網站</h1>
+<div class="sub" id="rangeText">雲端同步版：資料存在你自己的 Google 試算表</div>
+<div id="msg"></div>
+
+<section id="setup" class="card hidden">
+<h2>第一次使用：連接你的雲端資料</h2>
+<p class="hint">貼上 Apps Script 部署後的 <b>/exec</b> 網址，和你自己設定的同步鑰匙。兩樣都只存在這台裝置的瀏覽器裡，不會上傳到 GitHub。</p>
+<label>Apps Script 網址（/exec 結尾）</label>
+<input id="cfgUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+<label>同步鑰匙（你自己設的那串）</label>
+<input id="cfgKey" type="password" placeholder="輸入同步鑰匙" autocomplete="off">
+<button class="btn primary" id="saveCfg" style="width:100%">儲存並載入資料</button>
+<p class="hint">還沒部署？照「設定步驟」做一次就好，約 5 分鐘。</p>
+</section>
+
+<main id="app" class="hidden">
+<section data-page="home">
+<div class="kpis" id="kpis"></div>
+<div class="card"><h2>🛑 大額提醒（1,000 元以上）</h2><div id="bigAlert"></div></div>
+<div class="card"><h2>💡 理性消費小提醒</h2><div class="big-note">1,000 元以上先踩煞車：是需要還是被廣告燒到？家裡有沒有替代品？總成本多少？課程和賺錢方案一律先評估、冷靜 72 小時。</div></div>
+</section>
+
+<section data-page="charts" class="hidden">
+<div class="card"><h2>📈 每月支出趨勢</h2>
+<div class="toggle"><button id="trendAll" class="on">含房貸</button><button id="trendNoLoan">不含房貸</button></div>
+<div id="trend"></div><p class="hint">房貸以備註寫「房貸」判斷。</p></div>
+<div class="card"><h2>🧩 主分類佔比</h2><div id="mainCats"></div></div>
+<div class="card"><h2>📅 年度比較</h2><div id="yearCmp"></div><p class="hint" id="yearNote"></p></div>
+</section>
+
+<section data-page="car" class="hidden">
+<div class="card"><h2>🚗 汽車花費拆解</h2><div id="carBreak"></div>
+<p class="hint">依備註自動歸類：車貸／油錢／車位／維修保養／美容／其他。美容品通常占比很小，車貸和油錢才是大頭。</p></div>
+<div class="card"><h2>🚗 汽車大額支出</h2><div id="carBig"></div></div>
+</section>
+
+<section data-page="list" class="hidden">
+<div class="card"><h2>🔎 明細查詢</h2>
+<input id="q" placeholder="搜尋備註、分類，例如：加油、房貸">
+<div class="grid2">
+<select id="fMain"><option value="">全部主分類</option></select>
+<select id="fYear"><option value="">全部年份</option></select>
+</div>
+<div id="listSummary" class="hint"></div>
+<div style="overflow-x:auto"><table><thead><tr><th>日期</th><th>分類</th><th>備註</th><th class="r">金額</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+</section>
+
+<section data-page="add" class="hidden">
+<div class="card"><h2>➕ 新增一筆</h2>
+<label>日期</label><input id="aDate" type="date">
+<div class="grid2"><div><label>分類</label><select id="aType"><option>支出</option><option>收入</option></select></div>
+<div><label>金額</label><input id="aAmt" type="number" min="0" step="1" placeholder="例如 120"></div></div>
+<div class="grid2"><div><label>主分類</label><input id="aMain" placeholder="飲食／交通／生活…"></div>
+<div><label>子分類</label><input id="aSub" placeholder="午餐／汽車／房租…"></div></div>
+<label>備註</label><input id="aNote" placeholder="寫清楚一點，之後好搜尋">
+<button class="btn primary" id="addBtn" style="width:100%">寫回雲端試算表</button>
+<p class="hint">1,000 元以上會先跳提醒，確認後才寫入。</p></div>
+</section>
+
+<section data-page="settings" class="hidden">
+<div class="card"><h2>⚙️ 連接設定</h2>
+<label>Apps Script 網址</label><input id="sUrl" autocomplete="off">
+<label>同步鑰匙</label><input id="sKey" type="password" autocomplete="off">
+<button class="btn primary" id="resave" style="width:100%">儲存並重新載入</button>
+<button class="btn" id="reload" style="width:100%;margin-top:8px">重新載入雲端資料</button>
+<p class="hint">換手機或電腦時，在新裝置打開同一個網站網址，再貼一次網址和鑰匙即可，資料是同一份。</p></div>
+</section>
+</main>
+</div>
+
+<nav id="nav" class="hidden">
+<button data-go="home" class="on">🏠 總覽</button><button data-go="charts">📊 圖表</button><button data-go="car">🚗 汽車</button><button data-go="list">🔎 明細</button><button data-go="add">➕ 新增</button><button data-go="settings">⚙️ 設定</button>
+</nav>
+
+<script>
+"use strict";
+var LS_URL="livingExpenses.url", LS_KEY="livingExpenses.key";
+var DATA=[], trendMode="all";
+function $(id){return document.getElementById(id)}
+function fmt(n){return "NT$"+Math.round(n).toLocaleString("zh-TW")}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function msg(html,cls){$("msg").innerHTML=html?'<div class="'+(cls||"ok")+'">'+html+"</div>":""}
+function cfg(){return{url:(localStorage.getItem(LS_URL)||"").trim(),key:(localStorage.getItem(LS_KEY)||"").trim()}}
+function isExp(r){return r.type==="支出"}
+function isLoan(r){return (r.note||"").indexOf("房貸")>=0}
+function sum(rows){return rows.reduce(function(a,r){return a+(+r.amount||0)},0)}
+function group(rows,keyFn){var m={},order=[];rows.forEach(function(r){var k=keyFn(r);if(!(k in m)){m[k]={key:k,total:0,count:0};order.push(k)}m[k].total+=(+r.amount||0);m[k].count++});return order.map(function(k){return m[k]}).sort(function(a,b){return b.total-a.total})}
+function bars(items,cls){if(!items.length)return'<p class="hint">沒有資料</p>';var max=Math.max.apply(null,items.map(function(x){return x.total}));var tot=items.reduce(function(a,x){return a+x.total},0);
+return items.map(function(x){var pct=tot?Math.round(x.total/tot*1000)/10:0;return'<div class="bar-row"><div>'+esc(x.key)+'</div><div class="bar '+(cls||"")+'"><i style="width:'+(max?Math.max(2,x.total/max*100):0)+'%"></i></div><div class="amt">'+fmt(x.total)+'<div class="hint">'+pct+"%・"+x.count+" 筆</div></div></div>"}).join("")}
+
+async function loadData(){
+ var c=cfg(); if(!c.url||!c.key){showSetup();return}
+ msg("正在從你的 Google 試算表載入…");
+ try{
+  var res=await fetch(c.url+"?action=list&key="+encodeURIComponent(c.key));
+  var j=await res.json();
+  if(!j.ok) throw new Error(j.error||"讀取失敗");
+  DATA=j.rows||[];
+  $("setup").classList.add("hidden");$("app").classList.remove("hidden");$("nav").classList.remove("hidden");
+  $("sUrl").value=c.url;$("sKey").value=c.key;
+  renderAll(); msg("已載入 "+DATA.length+" 筆，資料來自你的雲端試算表 ✅");
+ }catch(e){ showSetup(); msg("載入失敗："+esc(e.message)+"<br>請確認 /exec 網址和同步鑰匙正確，Apps Script 已部署為「存取：所有人」。","err") }
+}
+function showSetup(){$("setup").classList.remove("hidden");$("app").classList.add("hidden");$("nav").classList.add("hidden");
+ var c=cfg();$("cfgUrl").value=c.url;$("cfgKey").value=c.key}
+
+function renderAll(){
+ var exp=DATA.filter(isExp), inc=DATA.filter(function(r){return r.type==="收入"});
+ var dates=DATA.map(function(r){return r.date}).filter(Boolean).sort();
+ if(dates.length)$("rangeText").textContent="記帳期間 "+dates[0]+" ～ "+dates[dates.length-1]+"・共 "+DATA.length+" 筆・雲端同步";
+ var loan=sum(exp.filter(isLoan)), total=sum(exp);
+ var big=exp.filter(function(r){return +r.amount>=1000});
+ $("kpis").innerHTML=
+  kpi("總支出",fmt(total),exp.length+" 筆")+
+  kpi("房貸",fmt(loan),total?("佔 "+Math.round(loan/total*1000)/10+"%"):"")+
+  kpi("不含房貸支出",fmt(total-loan),"日常與其他花費")+
+  kpi("汽車支出",fmt(sum(exp.filter(function(r){return r.sub==="汽車"}))),"子分類＝汽車")+
+  kpi("收入紀錄",fmt(sum(inc)),inc.length+" 筆（記帳以支出為主）");
+ $("bigAlert").innerHTML='<p class="hint">1,000 元以上共 <b>'+big.length+'</b> 筆，合計 <b>'+fmt(sum(big))+'</b>。大錢都花在這裡，煞車先看這一區。</p>'+bars(group(big,function(r){return r.main||"未分類"}),"pink");
+ renderTrend(); renderCats(); renderYears(); renderCar(); renderFilters(); renderList();
+}
+function kpi(l,n,s){return'<div class="kpi"><div class="label">'+l+'</div><div class="num">'+n+'</div><div class="small">'+esc(s)+"</div></div>"}
+
+function renderTrend(){
+ var exp=DATA.filter(isExp); if(trendMode==="noloan")exp=exp.filter(function(r){return!isLoan(r)});
+ var items=group(exp,function(r){return String(r.date).slice(0,7)}).sort(function(a,b){return a.key<b.key?-1:1});
+ if(!items.length){$("trend").innerHTML='<p class="hint">沒有資料</p>';return}
+ var max=Math.max.apply(null,items.map(function(x){return x.total})), W=900,H=260,P=34,bw=(W-P*2)/items.length;
+ var s='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="每月支出趨勢">';
+ items.forEach(function(x,i){var h=max?x.total/max*(H-70):0,x0=P+i*bw+bw*0.18,y=H-38-h;
+  s+='<rect x="'+x0+'" y="'+y+'" width="'+(bw*0.64)+'" height="'+h+'" rx="6" fill="#ea7a28"><title>'+esc(x.key)+" "+fmt(x.total)+"</title></rect>";
+  if(i%2===0||items.length<=14)s+='<text x="'+(x0+bw*0.32)+'" y="'+(H-16)+'" font-size="15" fill="#8a7462" text-anchor="middle">'+esc(x.key.slice(2))+"</text>";
+  s+='<text x="'+(x0+bw*0.32)+'" y="'+(y-6)+'" font-size="14" fill="#3f2d20" text-anchor="middle">'+Math.round(x.total/1000)+"k</text>"});
+ s+="</svg>"; $("trend").innerHTML=s;
+}
+function renderCats(){$("mainCats").innerHTML=bars(group(DATA.filter(isExp),function(r){return r.main||"未分類"}))}
+function renderYears(){
+ var exp=DATA.filter(isExp), years=group(exp,function(r){return String(r.date).slice(0,4)}).sort(function(a,b){return a.key<b.key?-1:1});
+ $("yearCmp").innerHTML=bars(years,"blue");
+ var notes=years.map(function(y){var months={};exp.filter(function(r){return String(r.date).slice(0,4)===y.key&&isLoan(r)}).forEach(function(r){months[String(r.date).slice(0,7)]=1});
+  return y.key+" 年房貸記了 "+Object.keys(months).length+" 個月"}).join("；");
+ $("yearNote").textContent="公平比較提醒："+notes+"。月份數不同時，年度總額不能直接比，要看不含房貸的趨勢。";
+}
+function carCat(r){var n=r.note||"";
+ if(n.indexOf("車貸")>=0)return"車貸";
+ if(/加油|汽油/.test(n))return"油錢";
+ if(/車位|停車|ETC|E-tag/i.test(n))return"車位與停車";
+ if(/洗車|美容|鐵粉|鍍膜|打蠟/.test(n))return"洗車美容";
+ if(/保養|維修|壓縮機|輪胎|機油|冷媒|定位|烤漆|鏡頭|驗車|定檢|保險|罰單/.test(n))return"維修保養";
+ return"其他汽車"}
+function renderCar(){
+ var car=DATA.filter(function(r){return isExp(r)&&r.sub==="汽車"});
+ $("carBreak").innerHTML=bars(group(car,carCat),"green");
+ var big=car.filter(function(r){return +r.amount>=1000}).sort(function(a,b){return b.amount-a.amount}).slice(0,12);
+ $("carBig").innerHTML=big.length?'<table><tbody>'+big.map(function(r){return"<tr><td>"+esc(r.date)+"</td><td>"+esc(r.note)+'</td><td class="r">'+fmt(r.amount)+"</td></tr>"}).join("")+"</tbody></table>":'<p class="hint">沒有大額汽車支出</p>';
+}
+function renderFilters(){
+ var mains=group(DATA,function(r){return r.main||""}).map(function(x){return x.key}).filter(Boolean);
+ var years=group(DATA,function(r){return String(r.date).slice(0,4)}).map(function(x){return x.key}).filter(Boolean).sort();
+ $("fMain").innerHTML='<option value="">全部主分類</option>'+mains.map(function(m){return"<option>"+esc(m)+"</option>"}).join("");
+ $("fYear").innerHTML='<option value="">全部年份</option>'+years.map(function(y){return"<option>"+esc(y)+"</option>"}).join("");
+}
+function renderList(){
+ var q=($("q").value||"").trim(), m=$("fMain").value, y=$("fYear").value;
+ var rows=DATA.filter(function(r){
+  if(m&&r.main!==m)return false;
+  if(y&&String(r.date).slice(0,4)!==y)return false;
+  if(q&&(String(r.note)+" "+r.main+" "+r.sub).indexOf(q)<0)return false;
+  return true}).sort(function(a,b){return a.date<b.date?1:-1});
+ $("listSummary").textContent="共 "+rows.length+" 筆，合計 "+fmt(sum(rows))+(rows.length>200?"（只顯示最新 200 筆）":"");
+ $("rows").innerHTML=rows.slice(0,200).map(function(r){return"<tr><td>"+esc(r.date)+"</td><td>"+esc(r.main)+"/"+esc(r.sub)+"</td><td>"+esc(r.note)+'</td><td class="r">'+fmt(r.amount)+"</td></tr>"}).join("");
+}
+
+$("saveCfg").onclick=function(){localStorage.setItem(LS_URL,$("cfgUrl").value.trim());localStorage.setItem(LS_KEY,$("cfgKey").value.trim());loadData()};
+$("resave").onclick=function(){localStorage.setItem(LS_URL,$("sUrl").value.trim());localStorage.setItem(LS_KEY,$("sKey").value.trim());loadData()};
+$("reload").onclick=loadData;
+$("trendAll").onclick=function(){trendMode="all";$("trendAll").classList.add("on");$("trendNoLoan").classList.remove("on");renderTrend()};
+$("trendNoLoan").onclick=function(){trendMode="noloan";$("trendNoLoan").classList.add("on");$("trendAll").classList.remove("on");renderTrend()};
+["q","fMain","fYear"].forEach(function(id){$(id).addEventListener("input",renderList);$(id).addEventListener("change",renderList)});
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){
+ document.querySelectorAll("nav button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+ document.querySelectorAll("[data-page]").forEach(function(p){p.classList.toggle("hidden",p.getAttribute("data-page")!==b.getAttribute("data-go"))});
+ window.scrollTo(0,0)}});
+$("aDate").value=new Date().toISOString().slice(0,10);
+$("addBtn").onclick=async function(){
+ var amt=parseFloat($("aAmt").value);
+ if(!$("aDate").value||isNaN(amt)||amt<0){msg("請填日期和金額","err");return}
+ if(amt>=1000&&!confirm("這筆 "+fmt(amt)+"，超過 1,000 元煞車門檻。\n是需要還是想要？確認要寫入嗎？"))return;
+ var c=cfg();msg("正在寫回雲端試算表…");
+ try{
+  var res=await fetch(c.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+   body:JSON.stringify({action:"add",key:c.key,row:{date:$("aDate").value,type:$("aType").value,main:$("aMain").value.trim(),sub:$("aSub").value.trim(),amount:amt,currency:"TWD",note:$("aNote").value.trim()}})});
+  var j=await res.json(); if(!j.ok)throw new Error(j.error||"寫入失敗");
+  msg("已寫入雲端試算表 ✅");$("aAmt").value="";$("aNote").value="";loadData();
+ }catch(e){msg("寫入失敗："+esc(e.message),"err")}
+};
+loadData();
+</script>
+</body>
+</html>
