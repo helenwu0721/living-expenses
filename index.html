@@ -3,49 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>index.html
-</title>
+<title>生活開銷網站</title>
 <style>
 :root{--bg:#fff7ed;--card:#ffffff;--ink:#3f2d20;--muted:#8a7462;--accent:#ea7a28;--accent2:#0f9d76;--pink:#e85d8a;--blue:#3b82c4;--line:#f3ddc8;--shadow:0 8px 24px rgba(160,90,30,.12)}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#fff7ed,#fdf2f8 55%,#ecfdf5);color:var(--ink)}
-.wrap{max-width:980px;margin:0 auto;padding:18px 14px 92px}
-h1{font-size:26px;margin:6px 0 4px}.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+*{box-sizing:border-box}body{margin:0;font-size:18px;line-height:1.6;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#fff7ed,#fdf2f8 55%,#ecfdf5);color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 20px 44px}body.has-nav .wrap{margin-left:212px}
+h1{font-size:32px;margin:6px 0 4px}.sub{color:var(--muted);font-size:16px;margin-bottom:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
-.card h2{font-size:18px;margin:0 0 10px}.hint{color:var(--muted);font-size:13px;line-height:1.6}
+.card h2{font-size:22px;margin:0 0 10px}.hint{color:var(--muted);font-size:15px;line-height:1.6}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .kpi{background:linear-gradient(150deg,#fff,#fff3e4);border:1px solid var(--line);border-radius:16px;padding:14px}
-.kpi .label{font-size:13px;color:var(--muted)}.kpi .num{font-size:24px;font-weight:800;margin-top:4px}.kpi .small{font-size:12px;color:var(--muted);margin-top:2px}
-.bar-row{display:grid;grid-template-columns:92px 1fr 96px;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.kpi .label{font-size:15px;color:var(--muted)}.kpi .num{font-size:30px;font-weight:800;margin-top:4px}.kpi .small{font-size:14px;color:var(--muted);margin-top:2px}
+.bar-row{display:grid;grid-template-columns:108px 1fr 112px;gap:10px;align-items:center;margin:10px 0;font-size:16px}
 .bar{height:12px;background:#fdebd7;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#f5a623)}
 .bar.green>i{background:linear-gradient(90deg,var(--accent2),#34c79a)}.bar.pink>i{background:linear-gradient(90deg,var(--pink),#f58bb0)}.bar.blue>i{background:linear-gradient(90deg,var(--blue),#6db3e8)}
 .amt{text-align:right;font-weight:700;white-space:nowrap}
-.toggle{display:flex;gap:8px;margin:8px 0}.toggle button,.btn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+.toggle{display:flex;gap:8px;margin:8px 0}.toggle button,.btn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 16px;font-size:16px;cursor:pointer;color:var(--ink)}
 .toggle button.on,.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
-input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink);margin:5px 0 10px}
-label{font-size:13px;color:var(--muted);font-weight:700}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid2{grid-template-columns:1fr}.bar-row{grid-template-columns:76px 1fr 84px}}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid #f7e8d8;text-align:left}td.r,th.r{text-align:right}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:9}
-nav button{border:0;background:none;font-size:13px;color:var(--muted);cursor:pointer;padding:6px 8px;border-radius:10px}nav button.on{color:var(--accent);font-weight:800;background:#fff1e2}
-.hidden{display:none}.err{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:14px;padding:12px;margin:12px 0;font-size:14px;line-height:1.6}
-.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:14px;padding:12px;margin:12px 0;font-size:14px}
-.big-note{background:#7c2d12;color:#fff;border-radius:16px;padding:14px;line-height:1.7;font-size:14px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-size:17px;background:#fff;color:var(--ink);margin:5px 0 10px}
+label{font-size:15px;color:var(--muted);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:720px){body{font-size:19px}body.has-nav .wrap{margin-left:104px}.wrap{padding:16px 12px 40px}nav{width:100px;padding:16px 7px}nav button{font-size:17px;font-weight:700;text-align:center;padding:15px 3px;white-space:normal;line-height:1.4}h1{font-size:30px}.card h2{font-size:23px}.hint{font-size:16px}table{font-size:17px}}@media(max-width:560px){.grid2{grid-template-columns:1fr}.bar-row{grid-template-columns:66px 1fr 82px;font-size:16px}}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:8px 6px;border-bottom:1px solid #f7e8d8;text-align:left}td.r,th.r{text-align:right}
+nav{position:fixed;left:0;top:0;bottom:0;width:192px;background:rgba(255,255,255,.97);border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-start;gap:8px;padding:22px 14px calc(18px + env(safe-area-inset-bottom));z-index:9;overflow-y:auto}
+nav button{border:0;background:none;font-size:18px;color:var(--muted);cursor:pointer;padding:14px 16px;border-radius:14px;text-align:left;white-space:nowrap}nav button.on{color:var(--accent);font-weight:800;background:#fff1e2}
+.hidden{display:none}.err{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:14px;padding:12px;margin:12px 0;font-size:16px;line-height:1.6}
+.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:14px;padding:12px;margin:12px 0;font-size:16px}
+.big-note{background:#7c2d12;color:#fff;border-radius:16px;padding:16px;line-height:1.75;font-size:16px}
 svg{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>🌸 生活開銷網站</h1>
-<div class="sub" id="rangeText">雲端同步版：資料存在你自己的 Google 試算表</div>
+<div class="sub" id="rangeText">雲端同步版・左側大字版：資料存在你自己的 Google 試算表</div>
 <div id="msg"></div>
 
 <section id="setup" class="card hidden">
 <h2>第一次使用：連接你的雲端資料</h2>
 <p class="hint">貼上 Apps Script 部署後的 <b>/exec</b> 網址，和你自己設定的同步鑰匙。兩樣都只存在這台裝置的瀏覽器裡，不會上傳到 GitHub。</p>
 <label>Apps Script 網址（/exec 結尾）</label>
-<input id="cfgUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+<input id="cfgUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
 <label>同步鑰匙（你自己設的那串）</label>
-<input id="cfgKey" type="password" placeholder="輸入同步鑰匙" autocomplete="off">
+<input id="cfgKey" type="password" placeholder="輸入同步鑰匙" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+<label style="display:flex;align-items:center;gap:8px;margin:2px 0 12px"><input type="checkbox" id="showKey" style="width:auto;margin:0">顯示鑰匙，檢查有沒有打錯</label>
 <button class="btn primary" id="saveCfg" style="width:100%">儲存並載入資料</button>
 <p class="hint">還沒部署？照「設定步驟」做一次就好，約 5 分鐘。</p>
 </section>
@@ -97,8 +97,8 @@ svg{width:100%;height:auto;display:block}
 
 <section data-page="settings" class="hidden">
 <div class="card"><h2>⚙️ 連接設定</h2>
-<label>Apps Script 網址</label><input id="sUrl" autocomplete="off">
-<label>同步鑰匙</label><input id="sKey" type="password" autocomplete="off">
+<label>Apps Script 網址</label><input id="sUrl" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+<label>同步鑰匙</label><input id="sKey" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
 <button class="btn primary" id="resave" style="width:100%">儲存並重新載入</button>
 <button class="btn" id="reload" style="width:100%;margin-top:8px">重新載入雲端資料</button>
 <p class="hint">換手機或電腦時，在新裝置打開同一個網站網址，再貼一次網址和鑰匙即可，資料是同一份。</p></div>
@@ -134,18 +134,18 @@ async function loadData(){
   var j=await res.json();
   if(!j.ok) throw new Error(j.error||"讀取失敗");
   DATA=j.rows||[];
-  $("setup").classList.add("hidden");$("app").classList.remove("hidden");$("nav").classList.remove("hidden");
+  $("setup").classList.add("hidden");$("app").classList.remove("hidden");$("nav").classList.remove("hidden");document.body.classList.add("has-nav");
   $("sUrl").value=c.url;$("sKey").value=c.key;
   renderAll(); msg("已載入 "+DATA.length+" 筆，資料來自你的雲端試算表 ✅");
  }catch(e){ showSetup(); msg("載入失敗："+esc(e.message)+"<br>請確認 /exec 網址和同步鑰匙正確，Apps Script 已部署為「存取：所有人」。","err") }
 }
-function showSetup(){$("setup").classList.remove("hidden");$("app").classList.add("hidden");$("nav").classList.add("hidden");
+function showSetup(){$("setup").classList.remove("hidden");$("app").classList.add("hidden");$("nav").classList.add("hidden");document.body.classList.remove("has-nav");
  var c=cfg();$("cfgUrl").value=c.url;$("cfgKey").value=c.key}
 
 function renderAll(){
  var exp=DATA.filter(isExp), inc=DATA.filter(function(r){return r.type==="收入"});
  var dates=DATA.map(function(r){return r.date}).filter(Boolean).sort();
- if(dates.length)$("rangeText").textContent="記帳期間 "+dates[0]+" ～ "+dates[dates.length-1]+"・共 "+DATA.length+" 筆・雲端同步";
+ if(dates.length)$("rangeText").textContent="記帳期間 "+dates[0]+" ～ "+dates[dates.length-1]+"・共 "+DATA.length+" 筆・雲端同步・左側大字版";
  var loan=sum(exp.filter(isLoan)), total=sum(exp);
  var big=exp.filter(function(r){return +r.amount>=1000});
  $("kpis").innerHTML=
@@ -167,8 +167,8 @@ function renderTrend(){
  var s='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="每月支出趨勢">';
  items.forEach(function(x,i){var h=max?x.total/max*(H-70):0,x0=P+i*bw+bw*0.18,y=H-38-h;
   s+='<rect x="'+x0+'" y="'+y+'" width="'+(bw*0.64)+'" height="'+h+'" rx="6" fill="#ea7a28"><title>'+esc(x.key)+" "+fmt(x.total)+"</title></rect>";
-  if(i%2===0||items.length<=14)s+='<text x="'+(x0+bw*0.32)+'" y="'+(H-16)+'" font-size="15" fill="#8a7462" text-anchor="middle">'+esc(x.key.slice(2))+"</text>";
-  s+='<text x="'+(x0+bw*0.32)+'" y="'+(y-6)+'" font-size="14" fill="#3f2d20" text-anchor="middle">'+Math.round(x.total/1000)+"k</text>"});
+  if(i%2===0||items.length<=14)s+='<text x="'+(x0+bw*0.32)+'" y="'+(H-16)+'" font-size="17" fill="#8a7462" text-anchor="middle">'+esc(x.key.slice(2))+"</text>";
+  s+='<text x="'+(x0+bw*0.32)+'" y="'+(y-6)+'" font-size="16" fill="#3f2d20" text-anchor="middle">'+Math.round(x.total/1000)+"k</text>"});
  s+="</svg>"; $("trend").innerHTML=s;
 }
 function renderCats(){$("mainCats").innerHTML=bars(group(DATA.filter(isExp),function(r){return r.main||"未分類"}))}
@@ -233,6 +233,7 @@ $("addBtn").onclick=async function(){
  }catch(e){msg("寫入失敗："+esc(e.message),"err")}
 };
 loadData();
+$("showKey").onchange=function(){$("cfgKey").type=this.checked?"text":"password"};
 </script>
 </body>
 </html>
